@@ -13,7 +13,7 @@ function StudentDetails() {
     let reqOptions = {
       method: "GET",
     };
-    let response = await fetch("http://localhost:7777/students", reqOptions);
+    let response = await fetch("/students", reqOptions);
     let data = await response.json();
     setStudents(data);
   };
@@ -31,7 +31,7 @@ function StudentDetails() {
       body: dataToSendInJSON,
       headers: myHeaders,
     };
-    let response = await fetch("http://localhost:7777/students",reqOptions);
+    let response = await fetch("/students",reqOptions);
      let data = await response.json();
        setStudents([...students,data]);
     // setName("");
@@ -39,7 +39,7 @@ function StudentDetails() {
   };
 
   let del = async (id) => {
-   await fetch(`http://localhost:7777/students/${id}`, { method: "DELETE" }).then(
+   await fetch(`/students/${id}`, { method: "DELETE" }).then(
       () => setStudents(students.filter((s) => s._id !== id))
     );
   };
